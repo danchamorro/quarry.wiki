@@ -9,4 +9,4 @@ Quarry is a free, open-source macOS editor for large CSV and delimited files. It
 - [Roadmap and contributing](https://github.com/danchamorro/quarry/wiki/Roadmap-and-contributing)
 - [Detailed user guide](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md)
 
-This Wiki is the documentation entry point. Detailed guides, technical decisions, benchmarks, and release evidence remain versioned in the repository. Issues describe individual work items; the linked GitHub Project tracks their current priorities and progress.
+This Wiki is the documentation entry point. Detailed guides, technical decisions, benchmarks, and release evidence remain versioned in the repository. Issues describe individual work items; the [Quarry Roadmap project](https://github.com/users/danchamorro/projects/1) tracks their current priorities and progress.

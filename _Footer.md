@@ -1,0 +1,1 @@
+Quarry is free and open source. [Repository](https://github.com/danchamorro/quarry) · [Contributing](https://github.com/danchamorro/quarry/blob/main/docs/CONTRIBUTING.md) · [Releases](https://github.com/danchamorro/quarry/releases)
