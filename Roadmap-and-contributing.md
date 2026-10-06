@@ -1,6 +1,8 @@
 # Roadmap and contributing
 
-The public [Quarry Roadmap](https://github.com/users/danchamorro/projects/1) tracks priorities and progress. [Product direction](https://github.com/danchamorro/quarry/blob/main/docs/ROADMAP.md) describes the longer-term sequence; each issue owns its scope and acceptance criteria.
+The public [Quarry Roadmap](https://github.com/users/danchamorro/projects/1) is the authoritative home for **all future roadmap items**: feature proposals, later ideas, engineering investigations, priorities, and release targets. Each linked issue owns its scope and acceptance or discovery criteria. The [repository roadmap page](https://github.com/danchamorro/quarry/blob/main/docs/ROADMAP.md) explains this policy and links to historical evidence.
+
+Record new roadmap ideas in the project. Keep the Wiki and repository focused on documentation, requirements, design rationale, and evidence, with links to the relevant issues instead of parallel planning lists.
 
 ## How we track work
 
@@ -12,13 +14,14 @@ The public [Quarry Roadmap](https://github.com/users/danchamorro/projects/1) tra
 
 Use **Priority**, **Area**, and **Target release** to plan. Priorities can change. **Unscheduled** means no release commitment. The Backlog table supports triage, Active work shows the workflow board, and Releases groups work by target release.
 
-## Starting backlog
+## Explore the roadmap
 
-- [Append compatible CSV files](https://github.com/danchamorro/quarry/issues/54)
-- [Independent document tabs](https://github.com/danchamorro/quarry/issues/55)
-- [Explicit-format date/time sorting](https://github.com/danchamorro/quarry/issues/56)
-- [Linux desktop support](https://github.com/danchamorro/quarry/issues/57)
-- [Terminal frontend](https://github.com/danchamorro/quarry/issues/58)
+- **Backlog:** the complete tracked backlog.
+- **Ideas:** exploratory issues labeled `idea`. Agree on scope before moving an item to Ready; remove the label when it becomes an accepted implementation item.
+- **Active work:** the workflow board.
+- **Releases:** work grouped by target release.
+
+All unfinished roadmap items and later possibilities from the old local roadmap are recorded in the project, along with explicit deferred engineering investigations. An idea can remain exploratory; inclusion does not promise implementation or a release date.
 
 ## Propose or contribute
 
