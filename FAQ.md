@@ -1,25 +1,22 @@
-# Frequently asked questions
+# Frequently Asked Questions
 
-## Is Quarry free?
+## Is Quarry really completely free and open source?
+Yes. Quarry is dual-licensed under **MIT OR Apache-2.0**. Every feature is included in source builds and official releases free of charge—there are no paid tiers, no license keys, no paywalled features, and no Contributor License Agreement (CLA).
 
-Yes. Quarry is free and open source under MIT OR Apache-2.0. All application features are available in source builds; official packages are free. See [project direction and licensing](https://github.com/danchamorro/quarry/blob/main/README.md#free-and-open-source).
+## Does Quarry collect telemetry or connect to the internet?
+No. Quarry runs 100% locally with zero telemetry and zero network calls. Release dependency trees across four build targets, linked binaries, and live offline socket audits verify zero HTTP/TLS/network transport dependencies.
 
-## Which platforms are supported?
+## Which platforms does Quarry support?
+Quarry's GPUI desktop app and CLI run natively on **macOS** and **Linux (including Omarchy / Hyprland native Wayland)**. Currently, the latest GPUI app is built from source on both platforms (`./scripts/macos-app.sh install` on macOS, `cargo build --release -p quarry-gpui --locked` on Linux/Omarchy). Prebuilt signed macOS and Linux v1.0 packages are planned after cross-platform verification completes.
 
-The packaged beta is for Apple Silicon on macOS. Read the [tester guide](https://github.com/danchamorro/quarry/blob/main/docs/BETA_TESTER_GUIDE.md#candidate-and-compatibility) for the target OS versions and validation limits. Linux desktop support is [planned work](https://github.com/danchamorro/quarry/issues/57); passing core/CLI tests does not establish desktop support. A full terminal editor is also [planned](https://github.com/danchamorro/quarry/issues/58).
+## How does Quarry open 10–50 GB (or multi-terabyte) files without crashing?
+Quarry never loads an entire file into RAM. It uses parallel positional `pread`/`seek_read` I/O (intentionally avoiding `mmap` on user source files so external truncation never triggers `SIGBUS`), 64-byte SIMD structural indexing, bounded checkpoint budgets, an adaptive 300 MB in-RAM fast path with automatic bounded out-of-core disk spilling, and **Open Section…** for terabyte-scale byte slices.
 
-## Does opening a file modify it?
+## What is the persistent sidecar index cache? Does it store my data?
+No. Quarry's optional local sidecar index cache stores **only** structural row/byte offsets, file identity, and content hashes under owner-only permissions (`0700`/`0600`) with keyed opaque filenames—never filenames, headers, or cell values. You can clear it anytime under **File → Temporary Storage…**.
 
-Opening and browsing do not change the source. Edits and structural transformations remain unsaved until you choose Save. Use Save As to produce a separate file. Read the [save and discard rules](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#save-save-as-and-discard), including conflict detection and cancellation.
+## What happened to `apps/quarry-egui`?
+Quarry adopted GPUI (`apps/quarry-gpui`, [ADR 0013](https://github.com/danchamorro/quarry/blob/main/docs/adr/0013-adopt-gpui-desktop-frontend.md)) as its production desktop frontend for macOS and Linux/Omarchy. Once GPUI reached cutover verification, `apps/quarry-egui` was retired from the workspace.
 
-## How large a file can Quarry handle?
-
-Quarry is designed to keep working memory bounded and show initial rows before indexing finishes. The repository contains [12 GB and 50 GB validation evidence](https://github.com/danchamorro/quarry/blob/main/README.md#historical-performance-at-12-gb-and-50-gb). Results depend on file shape, hardware, free disk space, and operation; they are not a guarantee for every dataset. See the [benchmark archive](https://github.com/danchamorro/quarry/blob/main/docs/benchmarks/) and [temporary-storage guide](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#temporary-storage-and-free-space).
-
-## Where should I report a bug or propose a feature?
-
-Search [existing issues](https://github.com/danchamorro/quarry/issues), then use [New issue](https://github.com/danchamorro/quarry/issues/new/choose). Include the build, steps, and a small synthetic example. Issues are public: do not upload production CSVs, personal data, credentials, or private logs. Maintainer responses are best effort.
-
-## Why does a guide mention something missing from my beta?
-
-The repository guide follows current source; published beta archives are snapshots. Check your release's notes and version. Newer source builds include **File → About & Feedback** to copy build details; older packages may not have that panel.
+## Does Quarry support `.csv.gz` or other compressed formats?
+Quarry opens `.csv.gz` (gzip) files read-only by streaming a private decompressed copy into your configured temporary storage folder, then lets you save an uncompressed editable copy with **Save As…**. Zstandard (`.csv.zst`) support is planned on the v1.0 roadmap.

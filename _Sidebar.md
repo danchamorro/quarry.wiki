@@ -1,14 +1,18 @@
-## Quarry
+**Quarry Wiki**
 
-- [Documentation home](https://github.com/danchamorro/quarry/wiki)
-- [Getting started](https://github.com/danchamorro/quarry/wiki/Getting-started)
-- [Common workflows](https://github.com/danchamorro/quarry/wiki/Common-workflows)
-- [FAQ](https://github.com/danchamorro/quarry/wiki/FAQ)
-- [Roadmap and contributing](https://github.com/danchamorro/quarry/wiki/Roadmap-and-contributing)
+- [[Home]]
+- [[Getting-started|Getting Started]]
+- [[Common-workflows|Common Workflows]]
+- [[FAQ]]
+- [[Roadmap-and-contributing|Roadmap & Contributing]]
 
-## Project links
+---
 
-- [Full user guide](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md)
-- [Public roadmap](https://github.com/users/danchamorro/projects/1)
-- [Report an issue](https://github.com/danchamorro/quarry/issues/new/choose)
-- [Download beta](https://github.com/danchamorro/quarry/releases)
+**Repository Docs**
+
+- [README](https://github.com/danchamorro/quarry/blob/main/README.md)
+- [User Guide](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md)
+- [Linux & Omarchy](https://github.com/danchamorro/quarry/blob/main/docs/LINUX_AND_OMARCHY.md)
+- [macOS Packaging](https://github.com/danchamorro/quarry/blob/main/docs/MACOS_PACKAGING.md)
+- [Roadmap](https://github.com/danchamorro/quarry/blob/main/docs/ROADMAP.md)
+- [Changelog](https://github.com/danchamorro/quarry/blob/main/CHANGELOG.md)

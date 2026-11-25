@@ -1,30 +1,22 @@
-# Roadmap and contributing
+# Roadmap & Contributing
 
-The public [Quarry Roadmap](https://github.com/users/danchamorro/projects/1) is the authoritative home for **all future roadmap items**: feature proposals, later ideas, engineering investigations, priorities, and release targets. Each linked issue owns its scope and acceptance or discovery criteria. The [repository roadmap page](https://github.com/danchamorro/quarry/blob/main/docs/ROADMAP.md) explains this policy and links to historical evidence.
+## Live Roadmap
+Quarry's live backlog, open issues, and priorities are tracked on GitHub:
 
-Record new roadmap ideas in the project. Keep the Wiki and repository focused on documentation, requirements, design rationale, and evidence, with links to the relevant issues instead of parallel planning lists.
+- [Quarry GitHub Project](https://github.com/users/danchamorro/projects/1)
+- [Open GitHub Issues](https://github.com/danchamorro/quarry/issues)
+- [Roadmap Overview](https://github.com/danchamorro/quarry/blob/main/docs/ROADMAP.md)
+- [v1.0 Claim Contract Ledger](https://github.com/danchamorro/quarry/blob/main/docs/V1_CLAIM_LEDGER.md)
+- [Changelog](https://github.com/danchamorro/quarry/blob/main/CHANGELOG.md)
 
-## How we track work
+### Upcoming Toward v1.0
+- **Large-file ergonomics & streaming:** Adaptive word wrap with automatic scale-back, and opt-in append-only Live Watch Mode.
+- **Power-user UX & querying:** Interactive `/` regex & expression query bar, keyboard-first navigation (`hjkl`, `gg`, `G`), fuzzy Command Palette (`Cmd/Ctrl+K`), Cell Inspector Drawer, Smart Copy (`CSV`, `Markdown`, `JSON`, `SQL IN`), multi-row freeze & column pinning, async column summary headers, Focus Mode, and custom TOML themes.
+- **Splitting, combining & formats:** Guided File Splitter (every N rows or at bookmarked rows), Combine Files v2 (opt-in column alignment & `_source_file`), `.csv.zst`, format converters, and saved custom CSV format profiles.
+- **Analysis tools:** Out-of-core Pivot Tables, Autofill / Flash Fill, Combine Lines, Transpose, and Extract Frequent Strings.
+- **Cross-platform packaging & release verification:** Signed/notarized Apple Silicon & Intel macOS builds, Linux packages, and full v1.0 Claim Ledger reconciliation.
 
-- **Backlog:** proposed work needing prioritization or design.
-- **Ready:** scope and acceptance criteria are agreed and work can start.
-- **In progress:** implementation is underway.
-- **In review:** a pull request is ready for review and validation.
-- **Done:** acceptance criteria are met and the change is merged. Shipping in a packaged release is a separate step.
+## Contributing
+Quarry is dual-licensed under **MIT OR Apache-2.0** with no CLA. Contributions, bug reports (with synthetic reproductions only—never private CSVs), and benchmarks are welcome!
 
-Use **Priority**, **Area**, and **Target release** to plan. Priorities can change. **Unscheduled** means no release commitment. The Backlog table supports triage, Active work shows the workflow board, and Releases groups work by target release.
-
-## Explore the roadmap
-
-- **Backlog:** the complete tracked backlog.
-- **Ideas:** exploratory issues labeled `idea`. Agree on scope before moving an item to Ready; remove the label when it becomes an accepted implementation item.
-- **Active work:** the workflow board.
-- **Releases:** work grouped by target release.
-
-All unfinished roadmap items and later possibilities from the old local roadmap are recorded in the project, along with explicit deferred engineering investigations. An idea can remain exploratory; inclusion does not promise implementation or a release date.
-
-## Propose or contribute
-
-Search the issues first. Explain the user's problem, the smallest useful scope, acceptance criteria, and how the feature should behave beyond RAM. Discuss material scope and architecture before implementation. Follow the [contributing guide](https://github.com/danchamorro/quarry/blob/main/docs/CONTRIBUTING.md) for validation and contributor terms, and link pull requests to their issues.
-
-The Wiki provides navigation and short introductions. Detailed manuals, decisions, benchmarks, and release evidence belong in versioned repository documentation, reviewed alongside relevant code changes.
+Read the [Contributing Guide](https://github.com/danchamorro/quarry/blob/main/docs/CONTRIBUTING.md), [Architecture](https://github.com/danchamorro/quarry/blob/main/docs/ARCHITECTURE.md), and [Design System](https://github.com/danchamorro/quarry/blob/main/docs/DESIGN.md) before opening a pull request.
