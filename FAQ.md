@@ -7,7 +7,7 @@ Yes. Quarry is dual-licensed under **MIT OR Apache-2.0**. Every feature is inclu
 No. Quarry runs 100% locally with zero telemetry and zero network calls. Release dependency trees across four build targets, linked binaries, and live offline socket audits verify zero HTTP/TLS/network transport dependencies.
 
 ## Which platforms does Quarry support?
-Quarry's GPUI desktop app and CLI run natively on **macOS** and **Linux (including Omarchy / Hyprland native Wayland)**. Currently, the latest GPUI app is built from source on both platforms (`./scripts/macos-app.sh install` on macOS, `cargo build --release -p quarry-gpui --locked` on Linux/Omarchy). Prebuilt signed macOS and Linux v1.0 packages are planned after cross-platform verification completes.
+Quarry's GPUI desktop app and CLI run natively on **macOS (Apple Silicon)** and **Linux (including Omarchy / Hyprland native Wayland, `x86_64` and `arm64`)**. Prebuilt Developer ID signed/notarized macOS `.dmg`/`.zip` releases and Linux tarballs are published on [GitHub Releases](https://github.com/danchamorro/quarry/releases), and both platforms can also be built from source (`./scripts/macos-app.sh install` or `./scripts/linux-app.sh install`). Intel macOS builds and additional Linux packages are tracked toward `v1.0`.
 
 ## How does Quarry open 10–50 GB (or multi-terabyte) files without crashing?
 Quarry never loads an entire file into RAM. It uses parallel positional `pread`/`seek_read` I/O (intentionally avoiding `mmap` on user source files so external truncation never triggers `SIGBUS`), 64-byte SIMD structural indexing, bounded checkpoint budgets, an adaptive 300 MB in-RAM fast path with automatic bounded out-of-core disk spilling, and **Open Section…** for terabyte-scale byte slices.
