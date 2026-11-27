@@ -27,7 +27,7 @@ For full step-by-step details, see the [User Guide](https://github.com/danchamor
 - In the headless CLI (`quarry-cli`), use `--regex` / `--operator regex` for bounded opt-in regular expressions and `--where EXPR` on `quarry filter` / `quarry export` for concise multi-column filter expressions.
 
 ## 6. Sorting, Duplicates & Column Cleanup
-- **Data → Sort Rows…** (or toolbar **Sort**): Stable 1–16 column sort supporting Text, exact Number, Natural, Date / time, Character count, Word count, Shuffle, and Reverse.
+- **Data → Sort Rows…** (or toolbar **Sort**): Stable 1–16 column sort supporting Text, exact Number, Natural, Date / Time, Reverse Rows, and Shuffle Rows (plus Character count and Word count in `quarry-cli`).
 - **Data → Find & Remove Duplicates…** (or toolbar **Duplicates**): Compare selected columns or whole rows, review exact extra-row counts first, and keep the first occurrence in current row order.
 - **Data → Clean Selected Columns…** (or toolbar **Clean**): Trim whitespace, collapse repeated spaces, Uppercase, Lowercase, or Fill empty cells.
 - **Data → Split / Combine / Move / Insert / Delete:** All structural edits materialize safely into private working copies with Undo/Redo and atomic Save.
