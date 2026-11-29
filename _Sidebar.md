@@ -1,18 +1,14 @@
-**Quarry Wiki**
+**Quarry wiki**
 
-- [[Home]]
-- [[Getting-started|Getting Started]]
-- [[Common-workflows|Common Workflows]]
-- [[FAQ]]
-- [[Roadmap-and-contributing|Roadmap & Contributing]]
+- [Home](https://github.com/danchamorro/quarry/wiki)
+- [Getting started](https://github.com/danchamorro/quarry/wiki/Getting-started)
+- [Common workflows](https://github.com/danchamorro/quarry/wiki/Common-workflows)
+- [FAQ](https://github.com/danchamorro/quarry/wiki/FAQ)
+- [Issues and contributing](https://github.com/danchamorro/quarry/wiki/Roadmap-and-contributing)
 
----
+**Repository**
 
-**Repository Docs**
-
-- [README](https://github.com/danchamorro/quarry/blob/main/README.md)
-- [User Guide](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md)
-- [Linux & Omarchy](https://github.com/danchamorro/quarry/blob/main/docs/LINUX_AND_OMARCHY.md)
-- [macOS Packaging](https://github.com/danchamorro/quarry/blob/main/docs/MACOS_PACKAGING.md)
-- [Roadmap](https://github.com/danchamorro/quarry/blob/main/docs/ROADMAP.md)
+- [Documentation](https://github.com/danchamorro/quarry/blob/main/docs/README.md)
+- [User guide](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md)
 - [Changelog](https://github.com/danchamorro/quarry/blob/main/CHANGELOG.md)
+- [Open issues](https://github.com/danchamorro/quarry/issues)

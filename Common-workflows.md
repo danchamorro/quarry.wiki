@@ -1,38 +1,13 @@
-# Common Workflows
+# Common workflows
 
-For full step-by-step details, see the [User Guide](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md).
+| Task | Where to start |
+|---|---|
+| Inspect part of a large file | Choose **File → Open Section…** and enter the byte range. Check the boundary status before exporting or saving edits. [Section windows](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#open-a-section-of-a-huge-file) |
+| Keep track of rows | Select a row and press **Cmd+B** on macOS or **Ctrl+B** on Linux. The Bookmarks popover lists the marked rows. [Bookmarks](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#bookmark-rows-for-quick-navigation) |
+| Read a growing file | Choose **Data → Live Watch** to follow appended records. [Live Watch](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#watch-a-growing-file-with-live-watch-mode) |
+| Export matching rows | Apply rules under **Filters**, then choose **File → Export Filtered…**. [Filter rules](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#filter-rows) |
+| Put data from several files together | **Combine Files…** appends rows with matching schemas. **Join Files…** matches rows by key. [Combine](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#combine-files) · [Join](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#join-files) |
+| Review and remove duplicates | Choose **Data → Find & Remove Duplicates…**, pick the comparison columns, and review the count before removal. [Duplicate removal](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#find-and-remove-duplicates) |
+| Recover readable records from a damaged file | Choose **File → Inspect File & Recovery…** and review which records can be omitted from a new copy. [Recovery copies](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#inspecting-file-issues-and-creating-recovery-copies) |
 
-## 1. Themes & Multi-Window Workspaces
-- Switch between **System**, **Light**, **Dark**, and **Omarchy** under **View → Theme**.
-- Open up to **200 tabs** across multiple windows (**Window → New Window**, **Window → Move Tab to New Window**). Clean idle tabs become dormant automatically so RAM and open file descriptors (`< 128`) stay bounded.
-
-## 2. Inspecting & Slicing Multi-GB / Multi-TB Files
-- **Pause / Resume Indexing:** Use **Data → Pause / Resume Indexing** (or the status-bar control) while browsing or editing already-indexed rows. Monitor live memory (`phys_footprint` / `VmRSS`) and free disk space in the bottom-right **Live Resource HUD**.
-- **Open Section… (`Cmd+Shift+O` / `Ctrl+Shift+O`):** Open a bounded byte range (`Bytes`–`TiB`, verified on a 20 TiB sparse file) with outward line-boundary snapping.
-  - `Speculative` sections support browsing, filtering, bookmarking, editing, and **Save As…** (Save Section As New File).
-  - Run **Data → Verify Section Boundary** to upgrade a section to `Verified`, unlocking in-place **Guarded Section Splice-Save** (APFS CoW / Linux `FICLONE` with streaming fallback).
-
-## 3. Session Row Bookmarks
-- Press `Cmd+B` / `Ctrl+B` or right-click a row number in the `#` gutter to toggle a bookmark.
-- Jump with `Cmd+]` / `Cmd+[` (`Ctrl+]` / `Ctrl+[` on Linux) or open the toolbar **Bookmarks** popover (**View → Bookmarks…**).
-- Up to 10,000 session-only bookmarks per document; they survive edits, inserts/deletes, filters, and tab dormancy without modifying file bytes.
-
-## 4. Reading Ergonomics & Live Watch Mode
-- **Adaptive Word Wrap (`Option+Z` / `Alt+Z`, **View → Word Wrap**):** Toggle two-line cell wrapping with a persisted auto-disable file-size threshold (default `300 MB`, configurable under **File → Temporary Storage…**).
-- **Live Watch Mode (`Cmd+Shift+L` / `Ctrl+Shift+L`, **Data → Live Watch**):** Opt-in append-only tailing using native `kqueue` (macOS), `inotify` (Linux), or bounded polling on network volumes, with provisional tail handling, scroll-preserving follow, incremental updates for active filters, and rotation/truncation recovery.
-
-## 5. Filtering, Regex & Exporting Matches
-- Open **Filters** (**View → Filters…**) to combine text rules (`Contains`, `Equals`, `Does not equal`) and exact arbitrary-precision decimal numeric rules (`>`, `>=`, `<`, `<=`, `Between`).
-- Export matching rows cleanly to a new file with **File → Export Filtered…**.
-- In the headless CLI (`quarry-cli`), use `--regex` / `--operator regex` for bounded opt-in regular expressions and `--where EXPR` on `quarry filter` / `quarry export` for concise multi-column filter expressions.
-
-## 6. Sorting, Duplicates & Column Cleanup
-- **Data → Sort Rows…** (or toolbar **Sort**): Stable 1–16 column sort supporting Text, exact Number, Natural, Date / Time, Reverse Rows, and Shuffle Rows (plus Character count and Word count in `quarry-cli`).
-- **Data → Find & Remove Duplicates…** (or toolbar **Duplicates**): Compare selected columns or whole rows, review exact extra-row counts first, and keep the first occurrence in current row order.
-- **Data → Clean Selected Columns…** (or toolbar **Clean**): Trim whitespace, collapse repeated spaces, Uppercase, Lowercase, or Fill empty cells.
-- **Data → Split / Combine / Move / Insert / Delete:** All structural edits materialize safely into private working copies with Undo/Redo and atomic Save.
-
-## 7. Combine Files, Join Files & Recovery
-- **File → Combine Files…:** Stream multiple schema-matching CSVs into a single new file.
-- **File → Join Files…:** Inner, Left, Right, and Full joins with compound keys, optional preview, and partitioned multi-threaded hash-join (with sort-merge skew fallback).
-- **File → Inspect File & Recovery…:** Locate malformed records or encoding errors and write a clean recovery copy without touching the source file.
+On `main`, **/** in the grid opens the Query Bar, **Cmd/Ctrl+K** opens the Command Palette, and **Edit → Copy As** copies a visible selection in several formats. These features landed after v0.2.0-beta.3. Check the notes for your installed tag. [User guide](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md) · [Releases](https://github.com/danchamorro/quarry/releases)

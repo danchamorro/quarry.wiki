@@ -1,22 +1,21 @@
-# Frequently Asked Questions
+# Frequently asked questions
 
-## Is Quarry really completely free and open source?
-Yes. Quarry is dual-licensed under **MIT OR Apache-2.0**. Every feature is included in source builds and official releases free of charge—there are no paid tiers, no license keys, no paywalled features, and no Contributor License Agreement (CLA).
+## Which package do I need?
 
-## Does Quarry collect telemetry or connect to the internet?
-No. Quarry runs 100% locally with zero telemetry and zero network calls. Release dependency trees across four build targets, linked binaries, and live offline socket audits verify zero HTTP/TLS/network transport dependencies.
+Use the macOS arm64 archive for an Apple Silicon Mac. On Linux, use the x86_64 tarball for an x86-64 system or the arm64 tarball for an aarch64 system. Each tag lists the packages actually published for that version. [Downloads](https://github.com/danchamorro/quarry/releases)
 
-## Which platforms does Quarry support?
-Quarry's GPUI desktop app and CLI run natively on **macOS (Apple Silicon)** and **Linux (including Omarchy / Hyprland native Wayland, `x86_64` and `arm64`)**. Prebuilt Developer ID signed/notarized macOS `.dmg`/`.zip` releases and Linux tarballs are published on [GitHub Releases](https://github.com/danchamorro/quarry/releases), and both platforms can also be built from source (`./scripts/macos-app.sh install` or `./scripts/linux-app.sh install`). Intel macOS builds and additional Linux packages are tracked toward `v1.0`.
+## Does Quarry send my data anywhere?
 
-## How does Quarry open 10–50 GB (or multi-terabyte) files without crashing?
-Quarry never loads an entire file into RAM. It uses parallel positional `pread`/`seek_read` I/O (intentionally avoiding `mmap` on user source files so external truncation never triggers `SIGBUS`), 64-byte SIMD structural indexing, bounded checkpoint budgets, an adaptive 300 MB in-RAM fast path with automatic bounded out-of-core disk spilling, and **Open Section…** for terabyte-scale byte slices.
+Quarry processes files locally and collects no telemetry. Its optional structural index cache stores offsets, file identity, and hashes so an unchanged file can reopen faster. You can clear the cache under **File → Temporary Storage…**. [Storage and cache settings](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#temporary-storage-index-cache-and-free-space)
 
-## What is the persistent sidecar index cache? Does it store my data?
-No. Quarry's optional local sidecar index cache stores **only** structural row/byte offsets, file identity, and content hashes under owner-only permissions (`0700`/`0600`) with keyed opaque filenames—never filenames, headers, or cell values. You can clear it anytime under **File → Temporary Storage…**.
+## How do I work with a file larger than RAM?
 
-## What happened to `apps/quarry-egui`?
-Quarry adopted GPUI (`apps/quarry-gpui`, [ADR 0013](https://github.com/danchamorro/quarry/blob/main/docs/adr/0013-adopt-gpui-desktop-frontend.md)) as its production desktop frontend for macOS and Linux/Omarchy. Once GPUI reached cutover verification, `apps/quarry-egui` was retired from the workspace.
+Opening a file reads a bounded first viewport and indexes the rest in the background. For a narrow byte range, use **Open Section…**. For a full-file transform such as sorting, choose a scratch volume with enough free space. The [benchmark reports](https://github.com/danchamorro/quarry/tree/main/docs/benchmarks) list measured workloads and their memory and disk use.
 
-## Does Quarry support `.csv.gz` or other compressed formats?
-Quarry opens `.csv.gz` (gzip) files read-only by streaming a private decompressed copy into your configured temporary storage folder, then lets you save an uncompressed editable copy with **Save As…**. Zstandard (`.csv.zst`) support is planned on the v1.0 roadmap.
+## Can I edit a gzip-compressed CSV?
+
+Open the gzip file to preview it. For full-file operations, decompress into temporary storage when prompted. Choose **Save As…** to create an uncompressed editable copy. [Compressed files](https://github.com/danchamorro/quarry/blob/main/docs/USER_GUIDE.md#open-compressed-files)
+
+## What license does Quarry use?
+
+Quarry is free and dual-licensed under MIT or Apache-2.0. Contributions use the same terms. [Licenses and third-party notices](https://github.com/danchamorro/quarry/blob/main/README.md#license)

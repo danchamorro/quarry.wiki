@@ -1,20 +1,11 @@
-# Roadmap & Contributing
+# Issues and contributing
 
-## Live Roadmap
-Quarry's shipped highlights, upcoming `v1.0` milestones, and active issues are tracked in the repository and on GitHub:
+Search [GitHub Issues](https://github.com/danchamorro/quarry/issues) for open bugs and proposals. Merged changes are recorded in the [changelog](https://github.com/danchamorro/quarry/blob/main/CHANGELOG.md). [GitHub Releases](https://github.com/danchamorro/quarry/releases) lists the changes and downloads for each published version.
 
-- [Roadmap Overview](https://github.com/danchamorro/quarry/blob/main/docs/ROADMAP.md)
-- [Open GitHub Issues](https://github.com/danchamorro/quarry/issues)
-- [v1.0 Claim Contract Ledger](https://github.com/danchamorro/quarry/blob/main/docs/V1_CLAIM_LEDGER.md)
-- [Changelog](https://github.com/danchamorro/quarry/blob/main/CHANGELOG.md)
+## Report a problem
 
-### Upcoming Toward v1.0
-- **Power-user UX & querying:** Interactive `/` regex & expression query bar in the desktop UI (building on core regex & `--where` expressions already on `main`), keyboard-first navigation (`hjkl`, `gg`, `G`), fuzzy Command Palette (`Cmd/Ctrl+K`), Cell Inspector Drawer, Smart Copy (`CSV`, `Markdown`, `JSON`, `SQL IN`), multi-row freeze & column pinning, async column summary headers, Focus Mode, and custom TOML themes.
-- **Splitting, combining & formats:** Guided File Splitter (every N rows or at bookmarked rows), Combine Files v2 (opt-in column alignment & `_source_file`), `.csv.zst`, format converters, and saved custom CSV format profiles.
-- **Analysis tools:** Out-of-core Pivot Tables, Autofill / Flash Fill, Combine Lines, Transpose, and Extract Frequent Strings.
-- **Cross-platform packaging & release verification:** Signed/notarized Apple Silicon & Intel macOS builds, Linux packages, and full v1.0 Claim Ledger reconciliation.
+Include the build details from **Quarry → About Quarry**, your OS and CPU architecture, and the shortest steps that reproduce the problem. Use a synthetic CSV and describe the expected result and the result you saw. For a save or export issue, say whether the original file changed. [Bug report form](https://github.com/danchamorro/quarry/issues/new?template=bug_report.yml)
 
-## Contributing
-Quarry is dual-licensed under **MIT OR Apache-2.0** with no CLA. Contributions, bug reports (with synthetic reproductions only—never private CSVs), and benchmarks are welcome!
+## Contribute a change
 
-Read the [Contributing Guide](https://github.com/danchamorro/quarry/blob/main/docs/CONTRIBUTING.md), [Architecture](https://github.com/danchamorro/quarry/blob/main/docs/ARCHITECTURE.md), and [Design System](https://github.com/danchamorro/quarry/blob/main/docs/DESIGN.md) before opening a pull request.
+The [contributor guide](https://github.com/danchamorro/quarry/blob/main/docs/CONTRIBUTING.md) covers the workspace, checks, and pull requests. Use the [architecture decisions](https://github.com/danchamorro/quarry/tree/main/docs/adr) for design context and the [benchmark reports](https://github.com/danchamorro/quarry/tree/main/docs/benchmarks) for reproducible performance comparisons.
